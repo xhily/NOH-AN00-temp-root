@@ -1,0 +1,16 @@
+# runtime state / logs
+*.log
+*.state
+.autoroot.lock
+retry_root.log
+
+# downloaded Magisk payload (fetched by prepare_magisk.sh)
+magisk-payload/
+
+# python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

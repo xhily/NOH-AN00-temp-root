@@ -1,0 +1,27 @@
+#!/system/bin/sh
+# su wrapper for NOH-AN00 root_cmd relay (LF newlines).
+# Usage: su -c 'cmd'  /  su -c cmd  /  echo cmd | su
+CMD=""
+if [ "$1" = "-c" ] && [ -n "$2" ]; then
+  CMD="$2"
+elif [ -n "$1" ]; then
+  CMD="$*"
+else
+  CMD=$(cat)
+fi
+[ -z "$CMD" ] && exec /system/bin/sh
+R=/data/local/tmp
+rm -f "$R/root_done" "$R/root_out"
+printf '%s\n' "$CMD" > "$R/root_cmd"
+i=0
+while [ $i -lt 300 ]; do
+  [ -f "$R/root_done" ] && break
+  sleep 0.1
+  i=$((i+1))
+done
+if [ -f "$R/root_out" ]; then
+  cat "$R/root_out"
+else
+  echo "su: no response from root runner" >&2
+  exit 1
+fi
